@@ -119,14 +119,16 @@ Keyword → emoji pairs live in [`brand/emoji-map.json`](brand/emoji-map.json). 
 
 - **Ingest** normalizes everything to 1080x1920, constant 30fps, H.264 + AAC. HDR is tone-mapped to SDR.
 - **Transcribe** runs whisper.cpp `large-v3-turbo` locally on Metal. A disfluency prompt makes whisper write down the "um"s instead of hiding them. Word starts come from DTW token timing. Word ends snap to where speech actually stops in the audio.
-- **Cut** combines audio energy (silences, measured relative to your speech level) with the transcript: fillers, "like"/"you know" only when set off by pauses or commas, restarts (a repeated run of words), and "scratch that". Splices land on the quietest nearby point. The result is a list of toggleable cuts, not cut video.
+- **Cut** combines audio energy with the transcript. Silences are measured on a denoised copy of the audio, relative to your speech level, and a kept word always wins over the silence detector. Transcript rules remove fillers, "like"/"you know" only when set off by pauses or commas, restarts (a repeated run of words after an "um" or a pause), and "scratch that". Splices land on the quietest nearby point. The result is a list of toggleable cuts, not cut video. Claude then adds editorial cuts (`m1`, `m2`…) for ramps, stumbles and long outros.
 - **Plan** works on source time, so editing the EDL later never breaks captions or zooms. It chunks captions to 2-3 words and scores an emphasis word in each chunk. It alternates zooms between 100% and 112%, landing them on jump cuts, which hides the cut. Strong emphasis words get 120% plus a whoosh. Emoji pops are spaced at least 2.5s apart. A pacing check flags any stretch over 4s with no visual change.
-- **Render** cuts each kept segment frame-accurately, with 12ms audio fades at each splice (no clicks), and applies light voice cleanup. Remotion then renders the overlays over `cut.mp4`. Last, audio is mastered to -14 LUFS with two-pass loudnorm, the level Instagram and TikTok normalize to.
+- **Framing** is per episode: `"frame": {"scale": 1.15, "focusY": 0.5}` in `episode.json` crops in and moves your eyes toward the upper third. Captions sit on your chest, the hook card above your head, emoji beside it.
+- **Render** denoises the voice over the whole recording (RNNoise), cuts each kept segment frame-accurately with 12ms audio fades at each splice (no clicks), renders the overlays in Remotion, and masters to -14 LUFS with two-pass loudnorm, the level Instagram and TikTok normalize to.
+- **Verify** transcribes the finished video and compares it with the words that were meant to stay. A missing word means a splice clipped it.
 
 ## Repo layout
 
 ```
-brand/              brand.config.ts, emoji-map.json, fonts/ (Outfit, OFL), sfx/
+brand/              brand.config.ts, emoji-map.json, fonts/ (Outfit, OFL), sfx/, audio/ (RNNoise model)
 remotion/           Root, Episode, Sample, components/ (Captions, DayBadge, ProgressBar, HookCard, Zoom, EmojiPop, BRoll)
 pipeline/           go.ts (drop-and-go), episode.ts (CLI), ingest, transcribe, cut, plan, render, caption, new-episode, selftest, lib/
 episodes/day-XXX/   episode.json, transcript.json, edl.json/.md, edit.json/.md, caption.md   (versioned)

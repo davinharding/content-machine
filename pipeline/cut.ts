@@ -5,7 +5,7 @@
  */
 import { brand } from "../brand/brand.config";
 import { analyzeEnergy, findSilences, quietestNear } from "./lib/audio";
-import { type Cut, type Edl, keepSegments, outputDuration } from "./lib/edl";
+import { type Cut, type Edl, keepSegments, makeTimeMap, outputDuration } from "./lib/edl";
 import { fmt, writeJson, writeText } from "./lib/io";
 import type { EpisodePaths } from "./lib/paths";
 import type { Transcript, Word } from "./transcribe";
@@ -115,7 +115,8 @@ export const roughCut = (p: EpisodePaths, transcript: Transcript): Edl => {
         let k = 0;
         while (j + k < words.length && i + k < j && toks[i + k] && toks[i + k] === toks[j + k]) k++;
         const prev = words[j - 1];
-        const afterBreak = isFillerTok(toks[j - 1]) || words[j].start - prev.end >= 0.3 || endsClause(prev);
+        // A comma alone isn't a restart ("if you stick around, if you want...") - need an um or a real pause.
+        const afterBreak = isFillerTok(toks[j - 1]) || words[j].start - prev.end >= 0.3;
         if (k >= 3 || (k >= 2 && afterBreak && j - i <= 8)) {
           const span = words.slice(i, j);
           ranges.push({ in: words[i].start - 0.03, out: words[j].start - rc.padBeforeSec, reason: "retake", words: span });
@@ -159,23 +160,27 @@ export const roughCut = (p: EpisodePaths, transcript: Transcript): Edl => {
     i += n - 1;
   }
 
-  // 4. Silences (from the audio itself), leaving a little air around speech.
-  for (const [s, e] of findSilences(energy, rc.minSilenceSec)) {
-    const a = s + rc.padAfterSec;
-    const b = e - rc.padBeforeSec;
-    if (b - a >= 0.05) ranges.push({ in: a, out: b, reason: `silence ${(e - s).toFixed(2)}s`, words: [] });
-  }
-
-  // 5. Long gaps between transcribed words that weren't silent: usually an "um" whisper skipped, or a breath.
   const kept = words.filter((w) => !removed.has(w));
-  for (let i = 0; i < kept.length - 1; i++) {
-    const gap = kept[i + 1].start - kept[i].end;
-    if (gap >= rc.untranscribedGapSec) {
-      ranges.push({ in: kept[i].end + rc.padAfterSec, out: kept[i + 1].start - rc.padBeforeSec, reason: `gap ${gap.toFixed(2)}s (no words)`, words: [] });
+
+  // 4. Silences (from the audio itself), leaving a little air around speech. A kept word always
+  //    wins over the silence detector: quiet words are still words.
+  for (const [s0, e0] of findSilences(energy, rc.minSilenceSec)) {
+    let pieces: Array<[number, number]> = [[s0, e0]];
+    for (const w of kept) {
+      if (w.end <= s0 || w.start >= e0) continue;
+      pieces = pieces.flatMap(([a, b]): Array<[number, number]> =>
+        w.end <= a || w.start >= b ? [[a, b]] : [[a, Math.min(b, w.start)], [Math.max(a, w.end), b]],
+      );
+    }
+    for (const [s, e] of pieces) {
+      if (e - s < rc.minSilenceSec) continue;
+      const a = s + rc.padAfterSec;
+      const b = e - rc.padBeforeSec;
+      if (b - a >= 0.05) ranges.push({ in: a, out: b, reason: `silence ${(e - s).toFixed(2)}s`, words: [] });
     }
   }
 
-  // 6. Head and tail: start right before the first word, end tight after the last (loop-friendly).
+  // 5. Head and tail: start right before the first word, end tight after the last (loop-friendly).
   if (kept.length) {
     const first = kept[0].start - rc.headSec;
     if (first > 0.02) ranges.push({ in: 0, out: first, reason: "head", words: [] });
@@ -233,7 +238,8 @@ export const summarizeEdl = (edl: Edl, transcript: Transcript, thresholdDb?: num
     v.sec += c.out - c.in;
     byReason.set(key, v);
   }
-  const kept = transcript.words.filter((w) => segs.some((s) => (w.start + w.end) / 2 >= s.in && (w.start + w.end) / 2 < s.out));
+  const tm = makeTimeMap(segs);
+  const kept = transcript.words.filter((w) => tm.keepsWord(w));
   const lines = [
     `# Rough cut: ${edl.cuts.length} cuts`,
     "",

@@ -18,6 +18,8 @@ export type EpisodeMeta = {
   /** Hook card text. Wrap words in *asterisks* to highlight them amber. */
   hook?: string;
   hookDurationSec?: number;
+  /** Reframe the footage: scale crops in, focusY = where the eyes are in the raw clip (0 top, 1 bottom). */
+  frame?: { scale: number; focusY: number };
   /** B-roll placements. `anchor` = words from the script where the insert starts. */
   broll?: Array<{ file: string; anchor?: string; at?: number; duration: number; style?: "full" | "split"; trim?: number }>;
   notes?: string;
@@ -66,7 +68,7 @@ const wordScore = (w: Word, map: EmojiMap) => {
   return s;
 };
 
-const EMPHASIS_MIN = 2.2;
+const EMPHASIS_MIN = 1.5;
 const STRONG_EMPHASIS = 3.8;
 
 export const planEdit = (p: EpisodePaths, transcript: Transcript, edl: Edl, meta: EpisodeMeta): EditPlan => {
@@ -78,7 +80,7 @@ export const planEdit = (p: EpisodePaths, transcript: Transcript, edl: Edl, meta
 
   // Words that survive the cut, with output times.
   const words = transcript.words
-    .filter((w) => tm.isKept((w.start + w.end) / 2))
+    .filter((w) => tm.keepsWord(w))
     .map((w) => ({ ...w, o: tm.toOutput(w.start)!, oe: tm.toOutput(w.end - 0.001) ?? tm.total }));
 
   // --- Captions: 2-3 word chunks, break on punctuation, pauses, or length.
@@ -149,7 +151,8 @@ export const planEdit = (p: EpisodePaths, transcript: Transcript, edl: Edl, meta
   };
   while (lastO + z.intervalSec.min < tm.total - 1) {
     const from = lastO + z.intervalSec.min;
-    const to = Math.min(lastO + z.intervalSec.max, tm.total - 0.5);
+    // Never plan a gap longer than the pacing rule allows.
+    const to = Math.min(lastO + Math.min(z.intervalSec.max, brand.pacing.maxStaticSec - 0.2), tm.total - 0.5);
     if (from > to) break;
     const pick = pickIn(from, to);
     const isStrong = strongAt(pick.o - 0.3, pick.o + 0.3).length > 0;

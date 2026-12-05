@@ -20,7 +20,7 @@ export const EpisodeView: React.FC<{ p: RenderProps }> = ({ p }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: brand.colors.navy }}>
-      <Zoom keys={p.zooms}>
+      <Zoom keys={p.zooms} frame={p.frame}>
         <Video src={staticFile(p.videoSrc)} objectFit="cover" style={{ width: "100%", height: "100%" }} />
       </Zoom>
 

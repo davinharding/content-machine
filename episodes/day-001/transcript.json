@@ -1,0 +1,1394 @@
+{
+  "model": "large-v3-turbo",
+  "language": "en",
+  "durationSec": 102.4,
+  "text": "Yo, day one of 100, posting content every day until people care about stuff that I'm doing. Uh, what's going on? My name's Davin. I run a product studio called Harding Labs, and I've released two products to date so far, StageSnap and Vibecation. And, yeah, unfortunately, as a result of that, I am now here in front of you, making content, trying to be interesting. Um, yeah, I say unfortunately, because I do find this kind of thing to be super cringe, and I probably suck right now, and will suck for the foreseeable future, but my hope is that I will get just a little bit better each day, um, trying to make something interesting, um, for the next 100 days. Uh, it'd be awesome if you stick around, if you want to see me finish the 100 days, or if I'm even able to drop a like and a follow. Um, I'm also curious, I have a, uh, looking for opinions. Uh, if, um, if I should be posting this kind of content here on my personal page, which I've been running for years, or if I should create a new page, um, would love to get a comment here, or new, um, to hear your opinions on that. But, uh, appreciate the watch if you got this far, and I'll see you in the next one. Peace.",
+  "words": [
+    {
+      "text": "Yo,",
+      "start": 4.42,
+      "end": 4.97,
+      "p": 0.61546
+    },
+    {
+      "text": "day",
+      "start": 4.97,
+      "end": 5.22,
+      "p": 0.947308
+    },
+    {
+      "text": "one",
+      "start": 5.22,
+      "end": 5.38,
+      "p": 0.944851
+    },
+    {
+      "text": "of",
+      "start": 5.38,
+      "end": 5.82,
+      "p": 0.999382
+    },
+    {
+      "text": "100,",
+      "start": 5.82,
+      "end": 6.25,
+      "p": 0.969248
+    },
+    {
+      "text": "posting",
+      "start": 6.74,
+      "end": 7.2,
+      "p": 0.998822
+    },
+    {
+      "text": "content",
+      "start": 7.2,
+      "end": 7.54,
+      "p": 0.999901
+    },
+    {
+      "text": "every",
+      "start": 7.54,
+      "end": 7.88,
+      "p": 0.986487
+    },
+    {
+      "text": "day",
+      "start": 7.88,
+      "end": 8.16,
+      "p": 0.999928
+    },
+    {
+      "text": "until",
+      "start": 8.6,
+      "end": 9.04,
+      "p": 0.605378
+    },
+    {
+      "text": "people",
+      "start": 9.04,
+      "end": 9.58,
+      "p": 0.99996
+    },
+    {
+      "text": "care",
+      "start": 9.58,
+      "end": 10.09,
+      "p": 0.999703
+    },
+    {
+      "text": "about",
+      "start": 10.98,
+      "end": 11.4,
+      "p": 0.998765
+    },
+    {
+      "text": "stuff",
+      "start": 11.4,
+      "end": 11.54,
+      "p": 0.999153
+    },
+    {
+      "text": "that",
+      "start": 11.54,
+      "end": 11.6,
+      "p": 0.999384
+    },
+    {
+      "text": "I'm",
+      "start": 11.6,
+      "end": 11.9,
+      "p": 0.999416
+    },
+    {
+      "text": "doing.",
+      "start": 11.9,
+      "end": 12.19,
+      "p": 0.853828
+    },
+    {
+      "text": "Uh,",
+      "start": 13.22,
+      "end": 13.54,
+      "p": 0.998607
+    },
+    {
+      "text": "what's",
+      "start": 13.54,
+      "end": 13.8,
+      "p": 0.999974
+    },
+    {
+      "text": "going",
+      "start": 13.8,
+      "end": 14.12,
+      "p": 0.999882
+    },
+    {
+      "text": "on?",
+      "start": 14.12,
+      "end": 14.64,
+      "p": 0.999996
+    },
+    {
+      "text": "My",
+      "start": 14.64,
+      "end": 14.74,
+      "p": 0.997404
+    },
+    {
+      "text": "name's",
+      "start": 14.74,
+      "end": 15.04,
+      "p": 0.982433
+    },
+    {
+      "text": "Davin.",
+      "start": 15.04,
+      "end": 16.02,
+      "p": 0.962356
+    },
+    {
+      "text": "I",
+      "start": 16.02,
+      "end": 16.62,
+      "p": 0.987624
+    },
+    {
+      "text": "run",
+      "start": 16.62,
+      "end": 17,
+      "p": 0.99995
+    },
+    {
+      "text": "a",
+      "start": 17,
+      "end": 17.48,
+      "p": 1
+    },
+    {
+      "text": "product",
+      "start": 17.48,
+      "end": 18.02,
+      "p": 0.999826
+    },
+    {
+      "text": "studio",
+      "start": 18.02,
+      "end": 18.68,
+      "p": 0.999977
+    },
+    {
+      "text": "called",
+      "start": 18.68,
+      "end": 19.08,
+      "p": 0.999895
+    },
+    {
+      "text": "Harding",
+      "start": 19.08,
+      "end": 19.76,
+      "p": 0.9997205
+    },
+    {
+      "text": "Labs,",
+      "start": 19.76,
+      "end": 19.88,
+      "p": 0.999817
+    },
+    {
+      "text": "and",
+      "start": 20.66,
+      "end": 20.82,
+      "p": 0.540485
+    },
+    {
+      "text": "I've",
+      "start": 20.82,
+      "end": 21.14,
+      "p": 0.996845
+    },
+    {
+      "text": "released",
+      "start": 21.14,
+      "end": 21.43,
+      "p": 0.991892
+    },
+    {
+      "text": "two",
+      "start": 21.43,
+      "end": 21.78,
+      "p": 0.999739
+    },
+    {
+      "text": "products",
+      "start": 21.78,
+      "end": 22.08,
+      "p": 0.999929
+    },
+    {
+      "text": "to",
+      "start": 22.08,
+      "end": 22.14,
+      "p": 0.950949
+    },
+    {
+      "text": "date",
+      "start": 22.12,
+      "end": 22.36,
+      "p": 0.999411
+    },
+    {
+      "text": "so",
+      "start": 22.36,
+      "end": 22.82,
+      "p": 0.999508
+    },
+    {
+      "text": "far,",
+      "start": 22.82,
+      "end": 23.76,
+      "p": 0.99999
+    },
+    {
+      "text": "StageSnap",
+      "start": 23.76,
+      "end": 24.28,
+      "p": 0.6853736666666667
+    },
+    {
+      "text": "and",
+      "start": 24.28,
+      "end": 24.42,
+      "p": 0.99548
+    },
+    {
+      "text": "Vibecation.",
+      "start": 24.42,
+      "end": 25.34,
+      "p": 0.6843036666666666
+    },
+    {
+      "text": "And,",
+      "start": 26.38,
+      "end": 26.68,
+      "p": 0.996042
+    },
+    {
+      "text": "yeah,",
+      "start": 27.5,
+      "end": 28.2,
+      "p": 0.997634
+    },
+    {
+      "text": "unfortunately,",
+      "start": 28.2,
+      "end": 28.78,
+      "p": 0.999491
+    },
+    {
+      "text": "as",
+      "start": 28.78,
+      "end": 28.9,
+      "p": 0.776925
+    },
+    {
+      "text": "a",
+      "start": 28.9,
+      "end": 29.18,
+      "p": 0.994017
+    },
+    {
+      "text": "result",
+      "start": 29.18,
+      "end": 29.38,
+      "p": 0.999632
+    },
+    {
+      "text": "of",
+      "start": 29.38,
+      "end": 29.64,
+      "p": 0.999691
+    },
+    {
+      "text": "that,",
+      "start": 29.64,
+      "end": 30.02,
+      "p": 0.999723
+    },
+    {
+      "text": "I",
+      "start": 30.02,
+      "end": 30.4,
+      "p": 0.999979
+    },
+    {
+      "text": "am",
+      "start": 30.4,
+      "end": 30.68,
+      "p": 0.999136
+    },
+    {
+      "text": "now",
+      "start": 30.68,
+      "end": 31.04,
+      "p": 0.998677
+    },
+    {
+      "text": "here",
+      "start": 31.04,
+      "end": 31.24,
+      "p": 0.998136
+    },
+    {
+      "text": "in",
+      "start": 31.24,
+      "end": 31.42,
+      "p": 0.981659
+    },
+    {
+      "text": "front",
+      "start": 31.42,
+      "end": 31.58,
+      "p": 0.999952
+    },
+    {
+      "text": "of",
+      "start": 31.58,
+      "end": 31.84,
+      "p": 0.999941
+    },
+    {
+      "text": "you,",
+      "start": 31.84,
+      "end": 32.12,
+      "p": 0.999699
+    },
+    {
+      "text": "making",
+      "start": 32.88,
+      "end": 33.44,
+      "p": 0.997398
+    },
+    {
+      "text": "content,",
+      "start": 33.44,
+      "end": 33.79,
+      "p": 0.999216
+    },
+    {
+      "text": "trying",
+      "start": 34.15,
+      "end": 34.22,
+      "p": 0.999468
+    },
+    {
+      "text": "to",
+      "start": 34.22,
+      "end": 34.36,
+      "p": 0.999706
+    },
+    {
+      "text": "be",
+      "start": 34.36,
+      "end": 35.05,
+      "p": 0.999537
+    },
+    {
+      "text": "interesting.",
+      "start": 35.05,
+      "end": 35.58,
+      "p": 0.95016
+    },
+    {
+      "text": "Um,",
+      "start": 35.58,
+      "end": 36.25,
+      "p": 0.999136
+    },
+    {
+      "text": "yeah,",
+      "start": 36.68,
+      "end": 37.02,
+      "p": 0.999954
+    },
+    {
+      "text": "I",
+      "start": 37.02,
+      "end": 37.18,
+      "p": 0.999994
+    },
+    {
+      "text": "say",
+      "start": 37.18,
+      "end": 37.7,
+      "p": 0.994753
+    },
+    {
+      "text": "unfortunately,",
+      "start": 37.7,
+      "end": 38.14,
+      "p": 0.879544
+    },
+    {
+      "text": "because",
+      "start": 38.14,
+      "end": 38.42,
+      "p": 0.913298
+    },
+    {
+      "text": "I",
+      "start": 38.42,
+      "end": 38.56,
+      "p": 0.99987
+    },
+    {
+      "text": "do",
+      "start": 38.56,
+      "end": 38.86,
+      "p": 0.999996
+    },
+    {
+      "text": "find",
+      "start": 38.86,
+      "end": 39.08,
+      "p": 0.999941
+    },
+    {
+      "text": "this",
+      "start": 39.08,
+      "end": 39.39,
+      "p": 0.999983
+    },
+    {
+      "text": "kind",
+      "start": 39.39,
+      "end": 39.45,
+      "p": 0.998582
+    },
+    {
+      "text": "of",
+      "start": 39.42,
+      "end": 39.6,
+      "p": 0.999998
+    },
+    {
+      "text": "thing",
+      "start": 39.6,
+      "end": 39.76,
+      "p": 0.999973
+    },
+    {
+      "text": "to",
+      "start": 39.76,
+      "end": 39.98,
+      "p": 0.999956
+    },
+    {
+      "text": "be",
+      "start": 39.98,
+      "end": 40.52,
+      "p": 0.999987
+    },
+    {
+      "text": "super",
+      "start": 40.52,
+      "end": 41.02,
+      "p": 0.999205
+    },
+    {
+      "text": "cringe,",
+      "start": 41.02,
+      "end": 41.7,
+      "p": 0.997516
+    },
+    {
+      "text": "and",
+      "start": 41.7,
+      "end": 41.96,
+      "p": 0.728933
+    },
+    {
+      "text": "I",
+      "start": 42.54,
+      "end": 43.26,
+      "p": 0.999971
+    },
+    {
+      "text": "probably",
+      "start": 43.26,
+      "end": 43.92,
+      "p": 0.996489
+    },
+    {
+      "text": "suck",
+      "start": 43.92,
+      "end": 44.22,
+      "p": 0.999907
+    },
+    {
+      "text": "right",
+      "start": 44.22,
+      "end": 44.54,
+      "p": 0.999792
+    },
+    {
+      "text": "now,",
+      "start": 44.54,
+      "end": 44.88,
+      "p": 0.999994
+    },
+    {
+      "text": "and",
+      "start": 44.88,
+      "end": 45.12,
+      "p": 0.999996
+    },
+    {
+      "text": "will",
+      "start": 45.12,
+      "end": 45.52,
+      "p": 0.999952
+    },
+    {
+      "text": "suck",
+      "start": 45.52,
+      "end": 45.85,
+      "p": 0.999966
+    },
+    {
+      "text": "for",
+      "start": 45.85,
+      "end": 46.14,
+      "p": 0.997436
+    },
+    {
+      "text": "the",
+      "start": 46.14,
+      "end": 46.54,
+      "p": 0.999996
+    },
+    {
+      "text": "foreseeable",
+      "start": 46.54,
+      "end": 46.96,
+      "p": 0.999769
+    },
+    {
+      "text": "future,",
+      "start": 46.96,
+      "end": 47.36,
+      "p": 0.999992
+    },
+    {
+      "text": "but",
+      "start": 47.36,
+      "end": 47.56,
+      "p": 0.999971
+    },
+    {
+      "text": "my",
+      "start": 47.56,
+      "end": 47.84,
+      "p": 0.999966
+    },
+    {
+      "text": "hope",
+      "start": 47.84,
+      "end": 48.12,
+      "p": 0.999954
+    },
+    {
+      "text": "is",
+      "start": 48.12,
+      "end": 48.4,
+      "p": 0.99999
+    },
+    {
+      "text": "that",
+      "start": 48.4,
+      "end": 48.6,
+      "p": 0.99988
+    },
+    {
+      "text": "I",
+      "start": 49.11,
+      "end": 49.18,
+      "p": 0.999868
+    },
+    {
+      "text": "will",
+      "start": 49.18,
+      "end": 49.36,
+      "p": 0.999828
+    },
+    {
+      "text": "get",
+      "start": 49.36,
+      "end": 49.62,
+      "p": 0.999891
+    },
+    {
+      "text": "just",
+      "start": 49.62,
+      "end": 49.76,
+      "p": 0.999941
+    },
+    {
+      "text": "a",
+      "start": 49.76,
+      "end": 49.92,
+      "p": 1
+    },
+    {
+      "text": "little",
+      "start": 49.92,
+      "end": 50.12,
+      "p": 0.999994
+    },
+    {
+      "text": "bit",
+      "start": 50.12,
+      "end": 50.52,
+      "p": 0.999985
+    },
+    {
+      "text": "better",
+      "start": 50.52,
+      "end": 51.04,
+      "p": 0.999969
+    },
+    {
+      "text": "each",
+      "start": 51.04,
+      "end": 51.54,
+      "p": 0.999952
+    },
+    {
+      "text": "day,",
+      "start": 51.54,
+      "end": 52.3,
+      "p": 0.999973
+    },
+    {
+      "text": "um,",
+      "start": 52.3,
+      "end": 52.84,
+      "p": 0.995733
+    },
+    {
+      "text": "trying",
+      "start": 52.84,
+      "end": 53.37,
+      "p": 0.999926
+    },
+    {
+      "text": "to",
+      "start": 53.37,
+      "end": 54.04,
+      "p": 1
+    },
+    {
+      "text": "make",
+      "start": 54.04,
+      "end": 54.52,
+      "p": 0.999926
+    },
+    {
+      "text": "something",
+      "start": 54.52,
+      "end": 55.17,
+      "p": 0.999981
+    },
+    {
+      "text": "interesting,",
+      "start": 55.5,
+      "end": 55.92,
+      "p": 0.999836
+    },
+    {
+      "text": "um,",
+      "start": 56.41,
+      "end": 56.76,
+      "p": 0.774923
+    },
+    {
+      "text": "for",
+      "start": 56.76,
+      "end": 56.86,
+      "p": 0.478374
+    },
+    {
+      "text": "the",
+      "start": 56.86,
+      "end": 57.04,
+      "p": 0.993983
+    },
+    {
+      "text": "next",
+      "start": 57.04,
+      "end": 57.3,
+      "p": 0.998483
+    },
+    {
+      "text": "100",
+      "start": 57.3,
+      "end": 57.8,
+      "p": 0.687152
+    },
+    {
+      "text": "days.",
+      "start": 57.8,
+      "end": 57.97,
+      "p": 0.988174
+    },
+    {
+      "text": "Uh,",
+      "start": 58.62,
+      "end": 58.98,
+      "p": 0.910145
+    },
+    {
+      "text": "it'd",
+      "start": 58.98,
+      "end": 59.16,
+      "p": 0.908161
+    },
+    {
+      "text": "be",
+      "start": 59.16,
+      "end": 59.56,
+      "p": 0.999417
+    },
+    {
+      "text": "awesome",
+      "start": 59.56,
+      "end": 60.14,
+      "p": 0.998089
+    },
+    {
+      "text": "if",
+      "start": 60.14,
+      "end": 60.38,
+      "p": 0.92199
+    },
+    {
+      "text": "you",
+      "start": 60.38,
+      "end": 60.76,
+      "p": 0.999053
+    },
+    {
+      "text": "stick",
+      "start": 60.76,
+      "end": 61.26,
+      "p": 0.995699
+    },
+    {
+      "text": "around,",
+      "start": 61.26,
+      "end": 61.94,
+      "p": 0.99823
+    },
+    {
+      "text": "if",
+      "start": 61.94,
+      "end": 62.18,
+      "p": 0.989332
+    },
+    {
+      "text": "you",
+      "start": 62.18,
+      "end": 62.48,
+      "p": 0.999005
+    },
+    {
+      "text": "want",
+      "start": 62.48,
+      "end": 62.6,
+      "p": 0.860026
+    },
+    {
+      "text": "to",
+      "start": 62.6,
+      "end": 62.9,
+      "p": 0.987059
+    },
+    {
+      "text": "see",
+      "start": 62.9,
+      "end": 63.12,
+      "p": 0.987732
+    },
+    {
+      "text": "me",
+      "start": 63.12,
+      "end": 63.68,
+      "p": 0.974297
+    },
+    {
+      "text": "finish",
+      "start": 63.68,
+      "end": 63.84,
+      "p": 0.885348
+    },
+    {
+      "text": "the",
+      "start": 63.84,
+      "end": 64.04,
+      "p": 0.966
+    },
+    {
+      "text": "100",
+      "start": 64.04,
+      "end": 64.52,
+      "p": 0.929326
+    },
+    {
+      "text": "days,",
+      "start": 64.52,
+      "end": 64.96,
+      "p": 0.988814
+    },
+    {
+      "text": "or",
+      "start": 64.96,
+      "end": 65.14,
+      "p": 0.895495
+    },
+    {
+      "text": "if",
+      "start": 65.14,
+      "end": 65.24,
+      "p": 0.976524
+    },
+    {
+      "text": "I'm",
+      "start": 65.24,
+      "end": 65.52,
+      "p": 0.978575
+    },
+    {
+      "text": "even",
+      "start": 65.52,
+      "end": 65.82,
+      "p": 0.978079
+    },
+    {
+      "text": "able",
+      "start": 65.82,
+      "end": 66.16,
+      "p": 0.986775
+    },
+    {
+      "text": "to",
+      "start": 66.16,
+      "end": 66.52,
+      "p": 0.994856
+    },
+    {
+      "text": "drop",
+      "start": 67.07,
+      "end": 67.22,
+      "p": 0.733873
+    },
+    {
+      "text": "a",
+      "start": 67.22,
+      "end": 67.44,
+      "p": 0.986118
+    },
+    {
+      "text": "like",
+      "start": 67.44,
+      "end": 67.68,
+      "p": 0.872394
+    },
+    {
+      "text": "and",
+      "start": 67.68,
+      "end": 67.8,
+      "p": 0.793771
+    },
+    {
+      "text": "a",
+      "start": 67.8,
+      "end": 68.18,
+      "p": 0.89219
+    },
+    {
+      "text": "follow.",
+      "start": 68.18,
+      "end": 68.94,
+      "p": 0.991983
+    },
+    {
+      "text": "Um,",
+      "start": 68.94,
+      "end": 69.43,
+      "p": 0.918384
+    },
+    {
+      "text": "I'm",
+      "start": 69.86,
+      "end": 70.14,
+      "p": 0.9811295
+    },
+    {
+      "text": "also",
+      "start": 70.14,
+      "end": 70.7,
+      "p": 0.99471
+    },
+    {
+      "text": "curious,",
+      "start": 70.7,
+      "end": 71.02,
+      "p": 0.964584
+    },
+    {
+      "text": "I",
+      "start": 71.02,
+      "end": 71.18,
+      "p": 0.965136
+    },
+    {
+      "text": "have",
+      "start": 71.18,
+      "end": 71.38,
+      "p": 0.737105
+    },
+    {
+      "text": "a,",
+      "start": 71.38,
+      "end": 71.61,
+      "p": 0.161672
+    },
+    {
+      "text": "uh,",
+      "start": 71.61,
+      "end": 71.8,
+      "p": 0.90739
+    },
+    {
+      "text": "looking",
+      "start": 71.8,
+      "end": 72,
+      "p": 0.950834
+    },
+    {
+      "text": "for",
+      "start": 72,
+      "end": 72.6,
+      "p": 0.99818
+    },
+    {
+      "text": "opinions.",
+      "start": 72.6,
+      "end": 72.88,
+      "p": 0.989629
+    },
+    {
+      "text": "Uh,",
+      "start": 73.84,
+      "end": 74.92,
+      "p": 0.979966
+    },
+    {
+      "text": "if,",
+      "start": 75.46,
+      "end": 75.82,
+      "p": 0.883878
+    },
+    {
+      "text": "um,",
+      "start": 75.82,
+      "end": 76.24,
+      "p": 0.990356
+    },
+    {
+      "text": "if",
+      "start": 77.23,
+      "end": 77.29,
+      "p": 0.858545
+    },
+    {
+      "text": "I",
+      "start": 77.28,
+      "end": 77.42,
+      "p": 0.994035
+    },
+    {
+      "text": "should",
+      "start": 77.42,
+      "end": 77.54,
+      "p": 0.997788
+    },
+    {
+      "text": "be",
+      "start": 77.54,
+      "end": 77.84,
+      "p": 0.999207
+    },
+    {
+      "text": "posting",
+      "start": 77.84,
+      "end": 78.04,
+      "p": 0.998931
+    },
+    {
+      "text": "this",
+      "start": 78.04,
+      "end": 78.24,
+      "p": 0.994996
+    },
+    {
+      "text": "kind",
+      "start": 78.24,
+      "end": 78.32,
+      "p": 0.972194
+    },
+    {
+      "text": "of",
+      "start": 78.32,
+      "end": 78.64,
+      "p": 0.989491
+    },
+    {
+      "text": "content",
+      "start": 78.64,
+      "end": 79.08,
+      "p": 0.985037
+    },
+    {
+      "text": "here",
+      "start": 79.08,
+      "end": 79.34,
+      "p": 0.975593
+    },
+    {
+      "text": "on",
+      "start": 79.34,
+      "end": 79.48,
+      "p": 0.877085
+    },
+    {
+      "text": "my",
+      "start": 79.48,
+      "end": 79.92,
+      "p": 0.999434
+    },
+    {
+      "text": "personal",
+      "start": 79.92,
+      "end": 80.54,
+      "p": 0.997328
+    },
+    {
+      "text": "page,",
+      "start": 80.54,
+      "end": 80.74,
+      "p": 0.996713
+    },
+    {
+      "text": "which",
+      "start": 81.22,
+      "end": 81.28,
+      "p": 0.997109
+    },
+    {
+      "text": "I've",
+      "start": 81.28,
+      "end": 81.46,
+      "p": 0.995661
+    },
+    {
+      "text": "been",
+      "start": 81.46,
+      "end": 81.68,
+      "p": 0.999502
+    },
+    {
+      "text": "running",
+      "start": 81.68,
+      "end": 81.88,
+      "p": 0.992093
+    },
+    {
+      "text": "for",
+      "start": 81.88,
+      "end": 82.32,
+      "p": 0.999033
+    },
+    {
+      "text": "years,",
+      "start": 82.32,
+      "end": 82.9,
+      "p": 0.999594
+    },
+    {
+      "text": "or",
+      "start": 82.9,
+      "end": 83.12,
+      "p": 0.997522
+    },
+    {
+      "text": "if",
+      "start": 83.12,
+      "end": 83.18,
+      "p": 0.983695
+    },
+    {
+      "text": "I",
+      "start": 83.18,
+      "end": 83.32,
+      "p": 0.998999
+    },
+    {
+      "text": "should",
+      "start": 83.32,
+      "end": 83.6,
+      "p": 0.997238
+    },
+    {
+      "text": "create",
+      "start": 83.6,
+      "end": 83.74,
+      "p": 0.99858
+    },
+    {
+      "text": "a",
+      "start": 83.74,
+      "end": 83.9,
+      "p": 0.997229
+    },
+    {
+      "text": "new",
+      "start": 83.9,
+      "end": 84.48,
+      "p": 0.991773
+    },
+    {
+      "text": "page,",
+      "start": 84.48,
+      "end": 84.69,
+      "p": 0.964555
+    },
+    {
+      "text": "um,",
+      "start": 85.48,
+      "end": 86.52,
+      "p": 0.903723
+    },
+    {
+      "text": "would",
+      "start": 86.52,
+      "end": 86.78,
+      "p": 0.236673
+    },
+    {
+      "text": "love",
+      "start": 86.78,
+      "end": 86.98,
+      "p": 0.99306
+    },
+    {
+      "text": "to",
+      "start": 87.31,
+      "end": 87.76,
+      "p": 0.996592
+    },
+    {
+      "text": "get",
+      "start": 87.76,
+      "end": 87.88,
+      "p": 0.945613
+    },
+    {
+      "text": "a",
+      "start": 87.88,
+      "end": 88.32,
+      "p": 0.995277
+    },
+    {
+      "text": "comment",
+      "start": 88.32,
+      "end": 88.6,
+      "p": 0.994251
+    },
+    {
+      "text": "here,",
+      "start": 89.1,
+      "end": 89.52,
+      "p": 0.85453
+    },
+    {
+      "text": "or",
+      "start": 89.52,
+      "end": 89.98,
+      "p": 0.913381
+    },
+    {
+      "text": "new,",
+      "start": 89.98,
+      "end": 90.32,
+      "p": 0.931683
+    },
+    {
+      "text": "um,",
+      "start": 91.16,
+      "end": 91.81,
+      "p": 0.960559
+    },
+    {
+      "text": "to",
+      "start": 91.81,
+      "end": 92.5,
+      "p": 0.986615
+    },
+    {
+      "text": "hear",
+      "start": 92.5,
+      "end": 92.64,
+      "p": 0.960289
+    },
+    {
+      "text": "your",
+      "start": 92.64,
+      "end": 93.1,
+      "p": 0.994171
+    },
+    {
+      "text": "opinions",
+      "start": 93.1,
+      "end": 93.36,
+      "p": 0.995194
+    },
+    {
+      "text": "on",
+      "start": 93.36,
+      "end": 93.72,
+      "p": 0.988582
+    },
+    {
+      "text": "that.",
+      "start": 93.72,
+      "end": 94.2,
+      "p": 0.997461
+    },
+    {
+      "text": "But,",
+      "start": 94.2,
+      "end": 94.56,
+      "p": 0.920577
+    },
+    {
+      "text": "uh,",
+      "start": 94.56,
+      "end": 95.18,
+      "p": 0.978375
+    },
+    {
+      "text": "appreciate",
+      "start": 95.18,
+      "end": 95.94,
+      "p": 0.917891
+    },
+    {
+      "text": "the",
+      "start": 95.94,
+      "end": 96.4,
+      "p": 0.766874
+    },
+    {
+      "text": "watch",
+      "start": 97.48,
+      "end": 97.78,
+      "p": 0.905978
+    },
+    {
+      "text": "if",
+      "start": 97.78,
+      "end": 97.88,
+      "p": 0.701348
+    },
+    {
+      "text": "you",
+      "start": 97.88,
+      "end": 98.08,
+      "p": 0.998218
+    },
+    {
+      "text": "got",
+      "start": 98.08,
+      "end": 98.34,
+      "p": 0.976392
+    },
+    {
+      "text": "this",
+      "start": 98.34,
+      "end": 98.92,
+      "p": 0.998386
+    },
+    {
+      "text": "far,",
+      "start": 98.92,
+      "end": 99.23,
+      "p": 0.998736
+    },
+    {
+      "text": "and",
+      "start": 99.73,
+      "end": 99.79,
+      "p": 0.994602
+    },
+    {
+      "text": "I'll",
+      "start": 99.73,
+      "end": 99.88,
+      "p": 0.988109
+    },
+    {
+      "text": "see",
+      "start": 99.88,
+      "end": 100,
+      "p": 0.998919
+    },
+    {
+      "text": "you",
+      "start": 100,
+      "end": 100.12,
+      "p": 0.993117
+    },
+    {
+      "text": "in",
+      "start": 100.12,
+      "end": 100.18,
+      "p": 0.985028
+    },
+    {
+      "text": "the",
+      "start": 100.18,
+      "end": 100.36,
+      "p": 0.997632
+    },
+    {
+      "text": "next",
+      "start": 100.36,
+      "end": 100.64,
+      "p": 0.997685
+    },
+    {
+      "text": "one.",
+      "start": 100.64,
+      "end": 100.83,
+      "p": 0.997116
+    },
+    {
+      "text": "Peace.",
+      "start": 101.48,
+      "end": 101.57,
+      "p": 0.965491
+    }
+  ]
+}

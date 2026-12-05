@@ -29,10 +29,14 @@ export type BRollInsert = {
   kind?: "video" | "image";
 };
 
+/** Base reframe of the footage: `scale` crops in, `focusY` is where the eyes are in the SOURCE (0-1). */
+export type Frame = { scale: number; focusY: number };
+
 export type RenderProps = {
   /** Path relative to the Remotion public dir, e.g. episodes/day-001/cut.mp4 */
   videoSrc: string;
   durationSec: number;
+  frame?: Frame;
   day: number;
   totalDays: number;
   hook: { text: string; durationSec?: number } | null;

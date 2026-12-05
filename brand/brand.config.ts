@@ -37,10 +37,16 @@ export const brand = {
 
   captions: {
     wordsPerChunk: { min: 2, max: 3 },
-    /** Vertical center of the caption block (lower-middle, above y=1150 so it can be full-width). */
-    centerY: 1030,
-    maxWidth: 940,
-    fontSize: 92,
+    /** Vertical center of the caption block: on the chest, under the chin, clear of the face. */
+    centerY: 1480,
+    /** Below y=1150 text must stay left of x=900 (Reels buttons), so centered text gets 720px. */
+    maxWidth: 720,
+    fontSize: 88,
+    /** Long words shrink to fit maxWidth. Approx glyph width as a fraction of font size (Outfit 800 caps). */
+    charWidthEm: 0.62,
+    /** Keep a chunk on one line if it fits at this fraction of fontSize or more; otherwise wrap. */
+    singleLineMinScale: 0.8,
+    minFontSize: 56,
     fontWeight: 800,
     lineHeight: 1.05,
     textColor: "#FFFFFF",
@@ -87,9 +93,10 @@ export const brand = {
 
   hookCard: {
     durationSec: 2.2,
-    centerY: 640,
+    /** In the space above the head; keep the bottom edge above the eyes. */
+    centerY: 500,
     maxWidth: 920,
-    fontSize: 96,
+    fontSize: 88,
     fontWeight: 900,
     lineHeight: 1.04,
     background: "#020617",
@@ -108,9 +115,11 @@ export const brand = {
     baseScale: 1.0,
     punchScale: 1.12,
     emphasisScale: 1.2,
-    /** Where to zoom toward: roughly face height on a talking head. */
+    /** Where the eyes should sit in the frame (fraction of height). Zooms and reframing push toward it. */
     originX: 0.5,
     originY: 0.36,
+    /** Default framing when episode.json has no "frame": no crop, eyes assumed already at originY. */
+    defaultFrame: { scale: 1.0, focusY: 0.36 },
     intervalSec: { min: 3, max: 5 },
     /** Snap a planned zoom to a jump cut if one is within this many seconds (hides the cut). */
     snapToCutSec: 1.0,
@@ -119,7 +128,11 @@ export const brand = {
   },
 
   emoji: {
-    centerY: 820,
+    /** Pops alternate between these spots beside the head (never on the face). */
+    positions: [
+      { x: 170, y: 640 },
+      { x: 910, y: 640 },
+    ],
     size: 150,
     durationSec: 1.1,
     popMs: 160,
@@ -155,8 +168,6 @@ export const brand = {
     padAfterSec: 0.12,
     /** Silence threshold relative to the clip's speech level (dB below the 95th percentile loudness). */
     silenceDbBelowSpeech: 28,
-    /** Cut gaps between transcribed words longer than this even if not silent (usually a dropped "um"). */
-    untranscribedGapSec: 0.6,
     fillers: ["um", "umm", "uh", "uhh", "er", "erm", "ah", "hmm", "mm", "mhm"],
     /** "like" / "you know" / "I mean" are only cut when they look like filler (surrounded by pauses). */
     softFillers: ["like", "you know", "i mean", "so yeah", "basically"],
@@ -171,7 +182,8 @@ export const brand = {
 
   audio: {
     highpassHz: 80,
-    denoise: true,
+    /** Neural speech denoiser (RNNoise via ffmpeg arnndn). mix 1 = fully gated (can sound artificial), 0 = off. */
+    denoise: { model: "brand/audio/rnnoise-std.rnnn", mix: 0.85 },
     /** Instagram/TikTok normalize around -14 LUFS. */
     loudnessLUFS: -14,
     truePeak: -1.0,

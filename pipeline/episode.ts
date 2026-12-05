@@ -112,7 +112,7 @@ const main = async () => {
 
   const t0 = Date.now();
   console.log("▶ render");
-  await render(p, edl, plan, meta);
+  await render(p, edl, plan, meta, transcript);
   console.log(`  done in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   console.log(`\n✅ ${path.relative(ROOT, p.outVideo)}`);
 };

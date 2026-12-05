@@ -1,4 +1,5 @@
 /** Energy analysis of build/audio.wav (16kHz mono s16le), used to find silences and snap cuts. */
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
 export const FRAME_SEC = 0.01;
@@ -29,8 +30,24 @@ const readWavPcm16 = (file: string) => {
   throw new Error(`No data chunk in ${file}`);
 };
 
+/**
+ * Phone audio in a normal room has speech only ~10dB over the room tone, which makes quiet words look
+ * like silence. Analyze a band-limited, denoised copy instead (cached next to the source).
+ */
+const analysisCopy = (file: string) => {
+  const out = file.replace(/\.wav$/, ".analysis.wav");
+  if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < fs.statSync(file).mtimeMs) {
+    execFileSync("ffmpeg", [
+      "-hide_banner", "-loglevel", "error", "-y", "-i", file,
+      "-af", "highpass=f=100,lowpass=f=6000,afftdn=nr=24:nf=-38:tn=1",
+      "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", out,
+    ]);
+  }
+  return out;
+};
+
 export const analyzeEnergy = (file: string, dbBelowSpeech: number): Energy => {
-  const { samples, sampleRate } = readWavPcm16(file);
+  const { samples, sampleRate } = readWavPcm16(analysisCopy(file));
   const hop = Math.round(sampleRate * FRAME_SEC);
   const n = Math.floor(samples.length / hop);
   const db = new Float32Array(n);
@@ -42,6 +59,9 @@ export const analyzeEnergy = (file: string, dbBelowSpeech: number): Energy => {
     }
     db[i] = 10 * Math.log10(sum / hop + 1e-10);
   }
+  // 30ms smoothing so speech hovering near the threshold doesn't flicker into "silence".
+  const raw = Float32Array.from(db);
+  for (let i = 1; i < n - 1; i++) db[i] = Math.max(raw[i - 1], raw[i], raw[i + 1]);
   const sorted = Array.from(db).sort((a, b) => a - b);
   const speechDb = sorted[Math.floor(sorted.length * 0.95)];
   const floorDb = sorted[Math.floor(sorted.length * 0.1)];

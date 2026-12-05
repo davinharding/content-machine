@@ -69,7 +69,9 @@ export const makeTimeMap = (segs: Segment[]) => {
     return null;
   };
   const isKept = (t: number) => segs.some((s) => t >= s.in && t < s.out);
+  /** A word survives if its onset does. (Onsets are reliable; estimated word ends can run long.) */
+  const keepsWord = (w: { start: number; end: number }) => isKept(w.start + Math.min(0.1, (w.end - w.start) / 2));
   /** Output times where a jump cut happens (a joint between two kept segments). */
   const joints = starts.slice(1);
-  return { toOutput, isKept, joints, total };
+  return { toOutput, isKept, keepsWord, joints, total };
 };

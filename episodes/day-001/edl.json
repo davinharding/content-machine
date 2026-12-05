@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "source": "build/normalized.mp4",
+  "sourceDurationSec": 102.4,
+  "cuts": [
+    {
+      "id": "c001",
+      "in": 0,
+      "out": 4.34,
+      "reason": "head + silence 3.41s",
+      "apply": true
+    },
+    {
+      "id": "c002",
+      "in": 8.25,
+      "out": 8.44,
+      "reason": "silence 0.39s",
+      "apply": true
+    },
+    {
+      "id": "c003",
+      "in": 10.7,
+      "out": 10.89,
+      "reason": "silence 0.40s",
+      "apply": true
+    },
+    {
+      "id": "c004",
+      "in": 12.31,
+      "out": 13.57,
+      "reason": "silence 1.02s + filler",
+      "text": "Uh,",
+      "apply": true
+    },
+    {
+      "id": "m1",
+      "in": 12.31,
+      "out": 14.56,
+      "reason": "editorial: filler greeting",
+      "text": "Uh, what's going on?",
+      "apply": true
+    },
+    {
+      "id": "c005",
+      "in": 20.01,
+      "out": 20.53,
+      "reason": "silence 0.74s",
+      "apply": true
+    },
+    {
+      "id": "m2",
+      "in": 21.92,
+      "out": 23.62,
+      "reason": "editorial: redundant",
+      "text": "to date so far,",
+      "apply": true
+    },
+    {
+      "id": "c006",
+      "in": 25.47,
+      "out": 26.16,
+      "reason": "silence 0.89s",
+      "apply": true
+    },
+    {
+      "id": "m3",
+      "in": 25.47,
+      "out": 27.41,
+      "reason": "editorial: verbal ramp",
+      "text": "And,",
+      "apply": true
+    },
+    {
+      "id": "c007",
+      "in": 26.77,
+      "out": 27.41,
+      "reason": "silence 0.81s",
+      "apply": true
+    },
+    {
+      "id": "c008",
+      "in": 32.25,
+      "out": 32.76,
+      "reason": "silence 0.71s",
+      "apply": true
+    },
+    {
+      "id": "c009",
+      "in": 33.9,
+      "out": 34.09,
+      "reason": "silence 0.36s",
+      "apply": true
+    },
+    {
+      "id": "c010",
+      "in": 35.55,
+      "out": 36.54,
+      "reason": "filler + silence 0.36s",
+      "text": "Um,",
+      "apply": true
+    },
+    {
+      "id": "m4",
+      "in": 35.55,
+      "out": 36.9,
+      "reason": "editorial: verbal ramp",
+      "text": "Um, yeah,",
+      "apply": true
+    },
+    {
+      "id": "c011",
+      "in": 42.05,
+      "out": 42.47,
+      "reason": "silence 0.58s",
+      "apply": true
+    },
+    {
+      "id": "c012",
+      "in": 48.69,
+      "out": 49.04,
+      "reason": "silence 0.51s",
+      "apply": true
+    },
+    {
+      "id": "m5",
+      "in": 51.88,
+      "out": 56.81,
+      "reason": "editorial: repeats 'trying to be interesting'",
+      "text": "um, trying to make something interesting, um,",
+      "apply": true
+    },
+    {
+      "id": "c013",
+      "in": 52.27,
+      "out": 52.82,
+      "reason": "filler",
+      "text": "um,",
+      "apply": true
+    },
+    {
+      "id": "c014",
+      "in": 56.04,
+      "out": 56.78,
+      "reason": "silence 0.49s + filler",
+      "text": "um,",
+      "apply": true
+    },
+    {
+      "id": "c015",
+      "in": 58.09,
+      "out": 58.97,
+      "reason": "silence 0.60s + filler",
+      "text": "Uh,",
+      "apply": true
+    },
+    {
+      "id": "m6",
+      "in": 58.09,
+      "out": 61.83,
+      "reason": "editorial: tighten CTA",
+      "text": "Uh, it'd be awesome if you stick around,",
+      "apply": true
+    },
+    {
+      "id": "c016",
+      "in": 66.65,
+      "out": 66.98,
+      "reason": "silence 0.55s",
+      "apply": true
+    },
+    {
+      "id": "c017",
+      "in": 68.91,
+      "out": 69.8,
+      "reason": "filler + silence 0.43s",
+      "text": "Um,",
+      "apply": true
+    },
+    {
+      "id": "m7",
+      "in": 71.01,
+      "out": 77.15,
+      "reason": "editorial: stumble",
+      "text": "I have a, uh, looking for opinions. Uh, if, um,",
+      "apply": true
+    },
+    {
+      "id": "c018",
+      "in": 71.58,
+      "out": 71.81,
+      "reason": "filler",
+      "text": "uh,",
+      "apply": true
+    },
+    {
+      "id": "c019",
+      "in": 73.02,
+      "out": 75.26,
+      "reason": "silence 0.89s + filler",
+      "text": "Uh,",
+      "apply": true
+    },
+    {
+      "id": "c020",
+      "in": 75.82,
+      "out": 77.15,
+      "reason": "filler + silence 0.99s",
+      "text": "um,",
+      "apply": true
+    },
+    {
+      "id": "c021",
+      "in": 80.89,
+      "out": 81.16,
+      "reason": "silence 0.48s",
+      "apply": true
+    },
+    {
+      "id": "c022",
+      "in": 84.83,
+      "out": 86.52,
+      "reason": "silence 0.71s + filler",
+      "text": "um,",
+      "apply": true
+    },
+    {
+      "id": "c023",
+      "in": 88.75,
+      "out": 88.94,
+      "reason": "silence 0.41s",
+      "apply": true
+    },
+    {
+      "id": "c024",
+      "in": 90.47,
+      "out": 90.84,
+      "reason": "silence 0.62s",
+      "apply": true
+    },
+    {
+      "id": "m8",
+      "in": 90.47,
+      "out": 101.35,
+      "reason": "editorial: long outro (brief: loop-friendly ending)",
+      "text": "um, to hear your opinions on that. But, uh, appreciate the watch if you got this far, and I'll see you in the next one.",
+      "apply": true
+    },
+    {
+      "id": "c025",
+      "in": 90.98,
+      "out": 91.8,
+      "reason": "filler",
+      "text": "um,",
+      "apply": true
+    },
+    {
+      "id": "c026",
+      "in": 94.57,
+      "out": 95.19,
+      "reason": "filler",
+      "text": "uh,",
+      "apply": true
+    },
+    {
+      "id": "c027",
+      "in": 96.49,
+      "out": 97.28,
+      "reason": "silence 0.99s",
+      "apply": true
+    },
+    {
+      "id": "c028",
+      "in": 99.35,
+      "out": 99.67,
+      "reason": "silence 0.50s",
+      "apply": true
+    },
+    {
+      "id": "c029",
+      "in": 100.92,
+      "out": 101.35,
+      "reason": "silence 0.59s",
+      "apply": true
+    },
+    {
+      "id": "c030",
+      "in": 102.1,
+      "out": 102.4,
+      "reason": "silence 0.81s + tail",
+      "apply": true
+    }
+  ]
+}

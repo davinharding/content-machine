@@ -106,6 +106,16 @@ export const refineWithEnergy = (words: Word[], audioPath: string): Word[] => {
   if (t < energy.durationSec) islands.push([t, energy.durationSec]);
   const islandAt = (x: number) => islands.find(([a, b]) => x >= a - 0.05 && x <= b + 0.05);
 
+  // Coarse islands (pauses under 0.3s bridged) for word ENDS: quiet syllables inside a word
+  // must not end it early ("Vibe|cation").
+  const coarse: Array<[number, number]> = [];
+  for (const isl of islands) {
+    const top = coarse[coarse.length - 1];
+    if (top && isl[0] - top[1] < 0.3) top[1] = isl[1];
+    else coarse.push([isl[0], isl[1]]);
+  }
+  const coarseAt = (x: number) => coarse.find(([a, b]) => x >= a - 0.05 && x <= b + 0.05);
+
   const out = words.map((w) => ({ ...w }));
   for (const w of out) {
     const isl = islandAt(w.start);
@@ -114,8 +124,10 @@ export const refineWithEnergy = (words: Word[], audioPath: string): Word[] => {
   for (let i = 0; i < out.length; i++) {
     const w = out[i];
     const next = out[i + 1];
-    const isl = islandAt(w.start + 0.1) ?? islandAt(w.start);
-    let end = isl ? isl[1] : w.start + 0.3;
+    // If the audio analysis can't see the word at all (very quiet), estimate from its length.
+    const byLength = w.start + Math.min(0.7, Math.max(0.18, w.text.replace(/[^a-z0-9]/gi, "").length * 0.07));
+    const isl = coarseAt(w.start + 0.1) ?? coarseAt(w.start);
+    let end = isl ? isl[1] : byLength;
     if (next) end = Math.min(end, next.start);
     w.end = Math.max(end, w.start + 0.06);
     w.start = +w.start.toFixed(3);
@@ -124,15 +136,15 @@ export const refineWithEnergy = (words: Word[], audioPath: string): Word[] => {
   return out;
 };
 
-export const transcribeEpisode = async (p: EpisodePaths, durationSec: number) => {
+/** Run whisper.cpp on a 16kHz mono wav and return raw word timings. */
+export const whisperWords = async (audioPath: string, outBase: string) => {
   const model = whisperModelPath();
   if (!fs.existsSync(model)) throw new Error(`Whisper model missing. Run: npm run setup:whisper`);
-  const outBase = path.join(p.build, "whisper");
   await run(
     "whisper-cli",
     [
       "-m", model,
-      "-f", p.audio,
+      "-f", audioPath,
       "-l", "en",
       "-ojf",
       "-of", outBase,
@@ -144,10 +156,15 @@ export const transcribeEpisode = async (p: EpisodePaths, durationSec: number) =>
     { quiet: true },
   );
   const json = JSON.parse(fs.readFileSync(`${outBase}.json`, "utf8")) as WhisperJson;
-  const words = refineWithEnergy(tokensToWords(json), p.audio);
+  return { words: tokensToWords(json), language: json.result.language };
+};
+
+export const transcribeEpisode = async (p: EpisodePaths, durationSec: number) => {
+  const raw = await whisperWords(p.audio, path.join(p.build, "whisper"));
+  const words = refineWithEnergy(raw.words, p.audio);
   const transcript: Transcript = {
     model: WHISPER_MODEL,
-    language: json.result.language,
+    language: raw.language,
     durationSec,
     text: words.map((w) => w.text).join(" "),
     words,

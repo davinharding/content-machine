@@ -53,7 +53,7 @@ execFileSync("npx", ["tsx", "pipeline/episode.ts", "day-000", ...(process.argv.i
 
 const t = readJson<Transcript>(p.transcript);
 const tm = makeTimeMap(keepSegments(readJson<Edl>(p.edl)));
-const kept = t.words.filter((w) => tm.isKept((w.start + w.end) / 2)).map((w) => norm(w.text)).join(" ");
+const kept = t.words.filter((w) => tm.keepsWord(w)).map((w) => norm(w.text)).join(" ");
 const want = EXPECTED.split(/\s+/).map(norm).join(" ");
 if (kept !== want) {
   console.error(`\n✖ selftest: rough cut mismatch\n  got:  ${kept}\n  want: ${want}`);

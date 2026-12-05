@@ -15,6 +15,13 @@ export const Captions: React.FC<{ chunks: CaptionChunk[] }> = ({ chunks }) => {
   const chunk = chunks.find((ch) => t >= ch.startSec && t < ch.endSec);
   if (!chunk) return null;
 
+  // One line if it fits at a readable size; otherwise wrap, shrinking only if a single word is too long.
+  const total = chunk.words.map((w) => w.text).join(" ").length;
+  const longest = Math.max(...chunk.words.map((w) => w.text.length));
+  const oneLine = c.maxWidth / (total * c.charWidthEm);
+  const singleLine = oneLine >= c.fontSize * c.singleLineMinScale;
+  const fontSize = Math.max(c.minFontSize, Math.min(c.fontSize, c.maxWidth / ((singleLine ? total : longest) * c.charWidthEm)));
+
   const startFrame = Math.round(chunk.startSec * fps);
   const p = pop(frame, startFrame, c.popMs, fps);
   const scale = c.popFromScale + (1 - c.popFromScale) * p;
@@ -36,7 +43,7 @@ export const Captions: React.FC<{ chunks: CaptionChunk[] }> = ({ chunks }) => {
           maxWidth: c.maxWidth,
           textAlign: "center",
           fontFamily: FONT_STACK,
-          fontSize: c.fontSize,
+          fontSize,
           fontWeight: c.fontWeight,
           lineHeight: c.lineHeight,
           color: c.textColor,
@@ -46,6 +53,7 @@ export const Captions: React.FC<{ chunks: CaptionChunk[] }> = ({ chunks }) => {
           textShadow: "0 8px 24px rgba(0,0,0,0.45)",
           scale: String(scale),
           textWrap: "balance",
+          whiteSpace: singleLine ? "nowrap" : "normal",
         }}
       >
         {chunk.words.map((w, i) => (

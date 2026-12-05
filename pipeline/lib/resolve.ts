@@ -35,6 +35,7 @@ export const resolveProps = (p: EpisodePaths, edl: Edl, plan: EditPlan, meta: Ep
   return {
     videoSrc: p.publicRel.cutVideo,
     durationSec: r(tm.total),
+    ...(meta.frame ? { frame: meta.frame } : {}),
     day: meta.day,
     totalDays: brand.dayBadge.totalDays,
     hook: meta.hook ? { text: meta.hook, durationSec: meta.hookDurationSec ?? brand.hookCard.durationSec } : null,

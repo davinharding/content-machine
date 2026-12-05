@@ -12,7 +12,7 @@ import type { Transcript } from "./transcribe";
 export const draftCaption = (p: EpisodePaths, transcript: Transcript, edl: Edl, meta: EpisodeMeta) => {
   const tm = makeTimeMap(keepSegments(edl));
   const spoken = transcript.words
-    .filter((w) => tm.isKept((w.start + w.end) / 2))
+    .filter((w) => tm.keepsWord(w))
     .map((w) => w.text)
     .join(" ");
   const sentences = spoken.match(/[^.!?]+[.!?]+/g)?.map((s) => s.trim()) ?? [spoken];

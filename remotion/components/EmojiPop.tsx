@@ -18,15 +18,15 @@ export const EmojiPop: React.FC<{ emoji: string; durationSec: number; seed: numb
   const out = interpolate(frame, [total - 5, total], [1, 0], clamp);
   // Deterministic tilt/offset per pop so they don't all look identical.
   const tilt = ((seed * 37) % 24) - 12;
-  const dx = ((seed * 53) % 160) - 80;
+  const spot = e.positions[seed % e.positions.length];
   const float = interpolate(frame, [0, total], [0, -30], clamp);
 
   return (
     <div
       style={{
         position: "absolute",
-        left: 540 + dx,
-        top: e.centerY + float,
+        left: spot.x,
+        top: spot.y + float,
         translate: "-50% -50%",
         fontSize: e.size,
         lineHeight: 1,

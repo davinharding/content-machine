@@ -1,9 +1,13 @@
 {
   "day": 1,
-  "title": "The 100-day challenge starts",
+  "title": "Day 1: posting every day until people care",
   "theme": "build-log",
-  "hook": "I built an app *nobody knows* exists",
+  "hook": "Posting *every day* until people care",
   "hookDurationSec": 2.2,
   "broll": [],
-  "notes": "Script: hook (Day 1 of 100, app stages empty houses in seconds, nobody knows it exists, that changes today) -> who I am / Harding Labs -> StageSnap before/after (drop screen recording in broll/, then add {\"file\": \"stagesnap.mov\", \"anchor\": \"<first words you say over it>\", \"duration\": 5}) -> the 100-day challenge -> 'Keep posting here or start a separate page? Comment HERE or NEW.' -> 'Follow along and see if I make it to 100.'"
+  "notes": "",
+  "frame": {
+    "scale": 1.15,
+    "focusY": 0.495
+  }
 }
