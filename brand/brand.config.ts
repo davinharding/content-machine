@@ -49,6 +49,8 @@ export const brand = {
     strokeColor: "#020617",
     strokeWidth: 14,
     uppercase: true,
+    /** Drop trailing , . ; : from caption words (keeps ? and !). */
+    stripPunctuation: true,
     /** Entrance scale-pop on each chunk. */
     popMs: 120,
     popFromScale: 0.82,

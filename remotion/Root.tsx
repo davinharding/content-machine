@@ -3,7 +3,7 @@ import { Composition, staticFile } from "remotion";
 import { brand } from "../brand/brand.config";
 import { Episode } from "./Episode";
 import { Sample, sampleProps } from "./Sample";
-import type { EpisodeCompositionProps, RenderProps } from "./types";
+import type { RenderProps } from "./types";
 
 const { width, height, fps } = brand.format;
 
@@ -16,7 +16,7 @@ export const Root: React.FC = () => (
       height={height}
       fps={fps}
       durationInFrames={fps * 10}
-      defaultProps={{ episodeId: "day-001" } as EpisodeCompositionProps}
+      defaultProps={{ episodeId: "day-001" }}
       calculateMetadata={async ({ props }) => {
         if (props.resolved) {
           return { durationInFrames: Math.ceil(props.resolved.durationSec * fps), props };

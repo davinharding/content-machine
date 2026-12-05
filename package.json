@@ -10,7 +10,8 @@
     "new-episode": "tsx pipeline/new-episode.ts",
     "sample": "tsx pipeline/sample.ts",
     "setup:whisper": "tsx pipeline/setup-whisper.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "selftest": "tsx pipeline/selftest.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

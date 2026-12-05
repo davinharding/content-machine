@@ -62,7 +62,7 @@ export const Captions: React.FC<{ chunks: CaptionChunk[] }> = ({ chunks }) => {
                   : undefined
               }
             >
-              {w.text}
+              {c.stripPunctuation ? w.text.replace(/[.,;:…]+(["')]?)$/, "$1") : w.text}
             </span>
           </React.Fragment>
         ))}
