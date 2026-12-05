@@ -1,6 +1,10 @@
 # Content Machine
 
-Davin's content studio. A raw phone recording goes in. A finished, high-retention 1080x1920 Reel comes out, in a recognizable house style. You record, the pipeline (plus Claude) edits, and you review the edit before it renders.
+A raw talking-head phone recording goes in. A finished, high-retention 1080x1920 Reel comes out, in a recognizable house style: tight jump cuts, word-by-word captions, punch-in zooms, emoji pops, a hook card and loudness-matched audio.
+
+I built it to keep up with a 100-day daily video series ([@hi_im_davin](https://www.instagram.com/hi_im_davin/)) without spending an hour in an editor every day. I record, the pipeline plus [Claude Code](https://claude.com/claude-code) does the edit, and every decision lands in a reviewable JSON file before anything renders.
+
+Everything runs locally: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) for transcription, ffmpeg for audio and cutting, [Remotion](https://www.remotion.dev) for the overlays.
 
 ```
 raw/*.mov ──ingest──▶ normalized.mp4 ──transcribe──▶ transcript.json
@@ -15,6 +19,16 @@ raw/*.mov ──ingest──▶ normalized.mp4 ──transcribe──▶ transcr
 ```
 
 ## Setup (once, on a Mac)
+
+You need macOS (Apple Silicon recommended, since whisper runs on Metal), [Homebrew](https://brew.sh) and Node.js 24. About 2 GB of disk goes to the whisper model and Remotion's headless Chrome.
+
+```bash
+git clone https://github.com/davinharding/content-machine.git
+```
+
+```bash
+cd content-machine
+```
 
 ```bash
 brew install ffmpeg whisper-cpp
@@ -32,6 +46,14 @@ npm run setup:whisper
 
 If your iPhone records HDR (the default), ingest tone-maps it to SDR with `ffmpeg-full`. `whisper-cpp` already installs that as a dependency. You can also turn off **Settings › Camera › Record Video › HDR Video**.
 
+If you edit with Claude Code, also install Remotion's agent skills into `.claude/skills/`. They aren't checked in.
+
+```bash
+npx remotion skills add
+```
+
+Then run the [checks](#checks) to confirm everything works.
+
 ## Daily workflow
 
 ### The easy way
@@ -39,7 +61,7 @@ If your iPhone records HDR (the default), ingest tone-maps it to SDR with `ffmpe
 1. Drop your recording into `inbox/` (or just tell Claude where the file is).
 2. Tell Claude "go".
 
-Claude files the clip into the next day's folder, runs the pipeline, reviews the cuts, writes the hook, renders, and hands back the finished video and caption. Give feedback in plain words ("captions bigger", "cut the bit about X") and it re-renders.
+Claude files the clip into the next day's folder, runs the pipeline, reviews the cuts, writes the hook, renders, and hands back the finished video and caption. Give feedback in plain words ("captions bigger", "cut the bit about X") and it re-renders. The editing playbook Claude follows is in [`CLAUDE.md`](CLAUDE.md).
 
 Without Claude, `npm run go` does the filing and runs up to the review stop.
 
@@ -115,6 +137,14 @@ Open the **Sample** composition and edit `brand.config.ts`. Studio hot-reloads. 
 
 Keyword → emoji pairs live in [`brand/emoji-map.json`](brand/emoji-map.json). The whoosh and pop SFX in `brand/sfx/` are synthesized locally with ffmpeg, so they're license-free. Drop in better ones under the same file names whenever you like.
 
+### Making it yours
+
+The pipeline isn't tied to my series. To use it for your own videos:
+
+1. Change colors, font, the Day badge and the rest in `brand/brand.config.ts`.
+2. Delete `episodes/day-001/` (my Day 1 edit decisions, kept as a worked example) and rewrite `content/plan.md`.
+3. Update the series details at the top of `CLAUDE.md` (name, handle, brand words whisper tends to mishear) if you edit with Claude.
+
 ## How it works (and why)
 
 - **Ingest** normalizes everything to 1080x1920, constant 30fps, H.264 + AAC. HDR is tone-mapped to SDR.
@@ -136,6 +166,7 @@ episodes/day-XXX/   episode.json, transcript.json, edl.json/.md, edit.json/.md, 
 inbox/              drop clips here
 content/            plan.md (100-day plan + log), ideas.md
 public/             generated: brand assets and episode media linked in for Remotion
+CLAUDE.md           the drop-and-go editing playbook for Claude Code
 ```
 
 Footage, intermediate files and renders are gitignored. Code, config and each episode's JSON and markdown edit files are versioned, so every video is reproducible from its decisions.
@@ -157,6 +188,12 @@ npm run selftest
 - [x] 1. Scaffold: Remotion, brand config, signature overlays, 10s sample
 - [x] 2. Transcribe + rough cut with a reviewable EDL
 - [x] 3. Captions, zooms, emoji and SFX driven by `edit.json`
-- [ ] 4. Day 1 end-to-end on the real recording, then iterate on style
-- [ ] 5. Series tooling: `new-episode` is done; batch rendering is still to do
+- [x] 4. Day 1 end-to-end on the real recording
+- [ ] 5. Series tooling: `new-episode` and `go` are done; batch rendering is still to do
 - [ ] 6. Posting/scheduling via Buffer, plus per-video performance notes in `content/`
+
+## License
+
+The code is [MIT](LICENSE). Bundled assets keep their own licenses: the Outfit font is [SIL OFL 1.1](brand/fonts/OFL.txt), and the RNNoise model is BSD-3-Clause (see [`brand/audio/README.txt`](brand/audio/README.txt)).
+
+Remotion itself has its own [license](https://www.remotion.dev/license): it's free for individuals and companies of up to 3 people, and larger companies need a company license to render with it.
