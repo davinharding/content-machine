@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+
+# Footage and renders stay local (too big for git)
+episodes/*/raw/
+episodes/*/broll/
+episodes/*/build/
+episodes/*/out/
+out/
+
+# Generated at runtime (copies/links of brand + episode media for Remotion)
+public/
+
+# Local tools/models
+.whisper/
+*.log

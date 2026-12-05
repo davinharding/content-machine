@@ -1,0 +1,35 @@
+{
+  "name": "content-machine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Davin's content studio: raw phone recording in, high-retention vertical video out.",
+  "scripts": {
+    "studio": "tsx pipeline/sync-public.ts && remotion studio remotion/index.ts",
+    "episode": "tsx pipeline/episode.ts",
+    "new-episode": "tsx pipeline/new-episode.ts",
+    "sample": "tsx pipeline/sample.ts",
+    "setup:whisper": "tsx pipeline/setup-whisper.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/captions": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/fonts": "4.0.548",
+    "@remotion/install-whisper-cpp": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.548",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
