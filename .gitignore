@@ -24,3 +24,6 @@ inbox/*
 
 # Backups written by --redo (kept locally, not versioned)
 *.bak
+
+# Remotion agent skills: install with `npx remotion skills add` (pinned in skills-lock.json)
+.claude/skills/

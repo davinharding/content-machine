@@ -39,4 +39,4 @@ Davin wants this stupid easy: he drops a clip and says "go" (or "new video", "ru
 - `edit.json` and `edl.json` are in **source** seconds. `pipeline/lib/resolve.ts` maps them to output time. Remotion props (`remotion/types.ts`) are in output seconds.
 - Remotion Studio writes prop changes back into `remotion/Root.tsx`. Keep `defaultProps` plain (no casts) so those saves still typecheck.
 - Run `npm run typecheck` and `npm run selftest` after changing the pipeline. Commit after each milestone.
-- Remotion agent skills are installed in `.claude/skills/` (`remotion-best-practices` is the router).
+- Remotion agent skills live in `.claude/skills/` (`remotion-best-practices` is the router). They are not versioned: if the folder is missing, run `npx remotion skills add`.
