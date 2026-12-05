@@ -34,6 +34,17 @@ If your iPhone records HDR (the default), ingest tone-maps it to SDR with `ffmpe
 
 ## Daily workflow
 
+### The easy way
+
+1. Drop your recording into `inbox/` (or just tell Claude where the file is).
+2. Tell Claude "go".
+
+Claude files the clip into the next day's folder, runs the pipeline, reviews the cuts, writes the hook, renders, and hands back the finished video and caption. Give feedback in plain words ("captions bigger", "cut the bit about X") and it re-renders.
+
+Without Claude, `npm run go` does the filing and runs up to the review stop.
+
+### By hand
+
 ```bash
 npm run new-episode
 ```
@@ -70,8 +81,6 @@ Stages skip when their output already exists, so your hand edits survive re-runs
 | `npm run episode -- day-001 --redo cut` | Re-run `cut` and every later stage. Keeps a `.bak` of the files it overwrites. |
 | `npm run episode -- day-001 --yes` | Run everything, including render, with no review stop. |
 | `npm run episode -- day-001 preview` then `npm run studio` | Preview in Remotion Studio. Set `episodeId` in the props panel. |
-
-The easiest way to work: drop the clip in, then tell Claude "run day 1". Claude runs the pipeline, reviews the cuts and the plan, fixes what's off, and renders. See `CLAUDE.md`.
 
 ### B-roll
 
@@ -119,9 +128,10 @@ Keyword → emoji pairs live in [`brand/emoji-map.json`](brand/emoji-map.json). 
 ```
 brand/              brand.config.ts, emoji-map.json, fonts/ (Outfit, OFL), sfx/
 remotion/           Root, Episode, Sample, components/ (Captions, DayBadge, ProgressBar, HookCard, Zoom, EmojiPop, BRoll)
-pipeline/           episode.ts (CLI), ingest, transcribe, cut, plan, render, caption, new-episode, selftest, lib/
+pipeline/           go.ts (drop-and-go), episode.ts (CLI), ingest, transcribe, cut, plan, render, caption, new-episode, selftest, lib/
 episodes/day-XXX/   episode.json, transcript.json, edl.json/.md, edit.json/.md, caption.md   (versioned)
                     raw/, broll/, build/, out/                                                (local only)
+inbox/              drop clips here
 content/            plan.md (100-day plan + log), ideas.md
 public/             generated: brand assets and episode media linked in for Remotion
 ```

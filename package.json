@@ -11,7 +11,8 @@
     "sample": "tsx pipeline/sample.ts",
     "setup:whisper": "tsx pipeline/setup-whisper.ts",
     "typecheck": "tsc --noEmit",
-    "selftest": "tsx pipeline/selftest.ts"
+    "selftest": "tsx pipeline/selftest.ts",
+    "go": "tsx pipeline/go.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
