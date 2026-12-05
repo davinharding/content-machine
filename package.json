@@ -2,8 +2,9 @@
   "name": "content-machine",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
-  "description": "Davin's content studio: raw phone recording in, high-retention vertical video out.",
+  "description": "Raw talking-head recording in, finished high-retention vertical video out. Whisper + Remotion + ffmpeg.",
   "scripts": {
     "studio": "tsx pipeline/sync-public.ts && remotion studio remotion/index.ts",
     "episode": "tsx pipeline/episode.ts",
