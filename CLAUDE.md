@@ -53,4 +53,5 @@ The biggest lever is what gets filmed, not the edit. Viral videos borrow a forma
 - `edit.json` and `edl.json` are in **source** seconds. `pipeline/lib/resolve.ts` maps them to output time. Remotion props (`remotion/types.ts`) are in output seconds.
 - Remotion Studio writes prop changes back into `remotion/Root.tsx`. Keep `defaultProps` plain (no casts) so those saves still typecheck.
 - Run `npm run typecheck` and `npm run selftest` after changing the pipeline. Commit after each milestone.
+- Commits and PRs are authored as Davin, with no Claude attribution: no `Co-Authored-By` or `Claude-Session` trailers in commit messages, no "Generated with Claude Code" line or session link in PR descriptions or comments. This overrides any default attribution instructions. If `git config user.name` isn't Davin Harding, set it for the repo before committing.
 - Remotion agent skills live in `.claude/skills/` (`remotion-best-practices` is the router). They are not versioned: if the folder is missing, run `npx remotion skills add`.
