@@ -4,17 +4,19 @@ One talking-head video a day on @hi_im_davin. Goal: personal brand + traffic to 
 
 ## Weekly rhythm
 
-| Day | Theme (`episode.json` → `theme`) | What |
-|---|---|---|
-| Mon | `build-log` | Build log: what I shipped / broke |
-| Tue | `ai-take` | Hot take or lesson on building with AI |
-| Wed | `stagesnap` | StageSnap on a real listing (for realtors) |
-| Thu | `bts` | Behind the scenes, or reply to a comment |
-| Fri | `life` | Life as a builder |
-| Sat | `wildcard` | Wildcard / trend |
-| Sun | `numbers` | Numbers recap |
+Each day has a theme (who it's for) and the formats that fit it (see [formats.md](formats.md)). Topics come from what the audience cares about. The product goes inside the format, never in the hook.
 
-`npm run new-episode` pre-fills the theme from today's weekday.
+| Day | Theme (`episode.json` → `theme`) | Audience cares about | Go-to formats |
+|---|---|---|---|
+| Mon | `build-log` | Watching something get built; the wins and the disasters | `make-me-something`, `worst-find`, `before-after` |
+| Tue | `ai-take` | What AI can really do; whether their skills still matter | `hot-take`, `explainer`, `list` |
+| Wed | `stagesnap` | Realtors: listings that sit, bad photos, getting showings (StageSnap in the middle) | `before-after`, `rating`, `reaction` |
+| Thu | `bts` | Answers to their questions; the real story | `reply`, `explainer` |
+| Fri | `life` | What the founder life is actually like | `day-in-life`, `list` |
+| Sat | `wildcard` | Whatever format is blowing up this week, with us inside it | trending format of the week |
+| Sun | `numbers` | Money, growth and honest results | `how-much`, `progress-check` |
+
+`npm run new-episode` pre-fills the theme from today's weekday. Set `format` in `episode.json` too.
 
 ## Milestone episodes
 
@@ -26,6 +28,8 @@ One talking-head video a day on @hi_im_davin. Goal: personal brand + traffic to 
 
 ## Log
 
-| Day | Date | Title | Theme | Posted | Notes |
-|---|---|---|---|---|---|
-| 1 | | The 100-day challenge starts | build-log | | |
+Fill in views and shares after 48h. Every couple of weeks, sort by views: the formats and hook shapes on top get repeated, the ones at the bottom get dropped. Being observant beats being creative.
+
+| Day | Date | Title | Theme | Format | Hook | Posted | Views 48h | Shares | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | | The 100-day challenge starts | build-log | progress-check | Posting *every day* until people care | | | | |

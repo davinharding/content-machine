@@ -24,6 +24,7 @@ writeJson(path.join(dir, "episode.json"), {
   day,
   title: "",
   theme: THEMES[new Date().getDay()],
+  format: "",
   hook: "",
   hookDurationSec: 2.2,
   broll: [],
@@ -31,5 +32,5 @@ writeJson(path.join(dir, "episode.json"), {
 });
 console.log(`Created ${path.relative(ROOT, dir)}
   1. Drop your recording in ${path.relative(ROOT, dir)}/raw/
-  2. Set the hook text in episode.json (wrap words in *asterisks* to highlight)
+  2. In episode.json set format (from content/formats.md) and the hook (wrap words in *asterisks* to highlight)
   3. npm run episode -- ${id}`);

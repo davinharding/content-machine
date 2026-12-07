@@ -74,7 +74,7 @@ npm run new-episode
 This creates `episodes/day-00N/` with `raw/`, `broll/` and `episode.json`. Then:
 
 1. Drop your recording(s) into `raw/`. Several files are joined in filename order.
-2. In `episode.json`, set `hook`, the big text shown for the first ~2s. Wrap words in `*asterisks*` to make them amber.
+2. In `episode.json`, set `format` (a slug from [`content/formats.md`](content/formats.md)) and `hook`, the big text shown for the first ~2s. Wrap words in `*asterisks*` to make them amber. Make the hook about the viewer, not the product.
 3. Optional: drop screen recordings or images into `broll/` and place them in `episode.json` (see below).
 4. Run the pipeline:
 
@@ -116,12 +116,27 @@ Put files in `episodes/day-XXX/broll/` and anchor each one to the words you say 
 
 `style` is `full` (covers the frame, your voice continues underneath) or `split` (b-roll on top, you visible below). You can use `at` (source seconds) instead of `anchor`, and `trim` to start partway into the file.
 
+## What to film
+
+The edit can only polish what was filmed, so the biggest lever comes before recording. Viral videos rarely invent anything: they borrow a format the audience already knows and change one thing. Before recording, pick the three layers:
+
+1. **Topic:** what the audience cares about, not what you sell.
+2. **Format:** a proven structure to copy (before/after, challenge, reaction, "how much does it cost"...).
+3. **Hook:** the first 2 seconds, about the viewer. The product shows up mid-video, never in the hook.
+
+[`content/formats.md`](content/formats.md) is the format library, with hooks, shot lists and where the product sits in each. [`content/plan.md`](content/plan.md) maps each weekday to formats and logs how each one performed, so the winners get repeated. Set `format` in `episode.json`. `edit.md` warns when the hook or the opening line is product-first, me-first or a warm-up (rules in `brand.config.ts` → `hookRules`). Ask Claude "what should I film today?" to get hook options and a shot list.
+
+The framework comes from [Tuan Le's breakdown](content/sources/tuan-le-going-viral.md).
+
 ## Recording tips that make the machine work better
 
 - Restart a botched sentence from its beginning: "I built an app that, um... I built an app that stages houses". The cutter keeps the last clean take.
 - Say **"scratch that"** to drop the previous phrase. It's a verbal cut marker.
 - Pause between thoughts. Pauses are free, because silences over 0.35s get removed.
 - Record vertical, eyes in the upper third (zooms push toward about 36% height), and keep the room quiet.
+- Open on your strongest line, said to the viewer. No "hey guys, so today...". The first words play under the hook card.
+- Capture proof while you're at it: screen recordings, dashboards and before/afters for b-roll.
+- End with a tease for tomorrow when you have one. Open loops carry people into the next day.
 
 ## The style
 

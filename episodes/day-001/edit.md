@@ -1,7 +1,9 @@
 # Edit plan: Day 1
 
 Output length **0:59.13** (target 30-75s)
+Format: progress-check
 Hook card: "Posting *every day* until people care" (2.2s)
+⚠️ Hook: video opens with a warm-up ("yo day one of 100 posting content every…"): cut to the first strong line
 Captions: 69 chunks, 36 with an emphasis word
 Zooms: 20 · Emoji: 6 · SFX: 6 · B-roll: 0
 Pacing: no stretch over 4s without a visual change ✅
