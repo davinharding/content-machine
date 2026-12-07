@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Harding Labs mark. Vector from Harding-Labs/landing-page src/components/HardingMark.tsx (trace of public/logo.png). -->
+  <defs>
+    <mask id="bolt-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M48 17.25L37.25 32.5H42L38.75 44.5L49.75 28.5H45.25Z" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g stroke="#2dd4bf" stroke-width="3">
+    <path d="M11 7.5V56.5"/>
+    <path d="M53 56.5V7.5"/>
+    <g mask="url(#bolt-cut)">
+      <path d="M21.5 7V19.5L17.5 23.5V29.5H21.5L25.5 25.5H45"/>
+      <path d="M11 60.25H14.75L21.5 53.5V49L17.5 45V38L20 35.5H43"/>
+      <path d="M51 4.5L42.5 13V28"/>
+      <path d="M42.5 57.5V36"/>
+    </g>
+  </g>
+  <g fill="#2dd4bf">
+    <circle cx="11" cy="7.5" r="5.25"/><circle cx="53" cy="56.5" r="5.25"/><circle cx="11" cy="56.5" r="5.25"/><circle cx="53" cy="7.5" r="5.25"/>
+  </g>
+  <g fill="#f2fffc">
+    <circle cx="11" cy="7.5" r="2.4"/><circle cx="53" cy="56.5" r="2.4"/><circle cx="11" cy="56.5" r="2.4"/><circle cx="53" cy="7.5" r="2.4"/>
+  </g>
+  <path d="M48 17.25L37.25 32.5H42L38.75 44.5L49.75 28.5H45.25Z" fill="#f2fffc"/>
+</svg>
