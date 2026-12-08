@@ -2,6 +2,7 @@
   "day": 1,
   "title": "Day 1: posting every day until people care",
   "theme": "build-log",
+  "format": "progress-check",
   "hook": "Posting *every day* until people care",
   "hookDurationSec": 2.2,
   "broll": [],

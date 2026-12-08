@@ -44,7 +44,7 @@ const dir = path.join(EPISODES_DIR, id);
 fs.mkdirSync(path.join(dir, "raw"), { recursive: true });
 fs.mkdirSync(path.join(dir, "broll"), { recursive: true });
 if (!fs.existsSync(path.join(dir, "episode.json"))) {
-  writeJson(path.join(dir, "episode.json"), { day, title: "", theme: THEMES[new Date().getDay()], hook: "", hookDurationSec: 2.2, broll: [], notes: "" });
+  writeJson(path.join(dir, "episode.json"), { day, title: "", theme: THEMES[new Date().getDay()], format: "", hook: "", hookDurationSec: 2.2, broll: [], notes: "" });
 }
 
 for (const f of files) {

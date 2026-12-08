@@ -15,6 +15,8 @@ export type EpisodeMeta = {
   day: number;
   title: string;
   theme?: string;
+  /** Proven format this episode borrows (a slug from content/formats.md, e.g. "before-after"). */
+  format?: string;
   /** Hook card text. Wrap words in *asterisks* to highlight them amber. */
   hook?: string;
   hookDurationSec?: number;
@@ -222,6 +224,40 @@ export const planEdit = (p: EpisodePaths, transcript: Transcript, edl: Edl, meta
   return plan;
 };
 
+const startsWithAny = (text: string, starts: readonly string[]) => starts.some((s) => text.startsWith(s));
+const mentions = (text: string, words: readonly string[]) => words.filter((w) => new RegExp(`\\b${w}\\b`).test(text));
+/** Lowercased, no markers or punctuation, single-spaced, with a trailing space so "i " matches a lone "I". */
+const plain = (t: string) =>
+  `${t.toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim()} `;
+
+/** Warnings for the hook card: length, product-first, me-first. Empty = looks good. */
+export const lintHook = (hook: string | undefined): string[] => {
+  if (!hook?.trim()) return [];
+  const r = brand.hookRules;
+  const text = plain(hook);
+  const n = text.trim().split(" ").length;
+  const out: string[] = [];
+  if (n < r.minWords || n > r.maxWords) out.push(`hook is ${n} words (aim for ${r.minWords}-${r.maxWords})`);
+  const prod = mentions(text, r.productWords);
+  if (prod.length) out.push(`hook names the product (${prod.join(", ")}): make it about the viewer, let the product appear mid-video`);
+  if (startsWithAny(text, r.selfStarts)) out.push(`hook starts with "${text.split(" ")[0]}": lead with the viewer's curiosity or pain, not me`);
+  if (!hook.includes("*")) out.push("hook has no *highlighted* word");
+  return out;
+};
+
+/** Warnings for the first spoken line (first ~10 kept words): warm-ups and product-first openings. */
+export const lintOpening = (plan: EditPlan): string[] => {
+  const words = plan.captions.flatMap((c) => c.text.split(/\s+/)).filter(Boolean);
+  if (!words.length) return [];
+  const opening = plain(words.slice(0, 10).join(" "));
+  const r = brand.hookRules;
+  const out: string[] = [];
+  if (startsWithAny(opening, r.warmups)) out.push(`video opens with a warm-up ("${opening.slice(0, 40).trim()}…"): cut to the first strong line`);
+  const prod = mentions(opening, r.productWords);
+  if (prod.length) out.push(`first spoken line names the product (${prod.join(", ")}): open on the viewer's problem instead`);
+  return out;
+};
+
 /** Readable plan on OUTPUT time, with a pacing check. */
 export const summarizePlan = (p: EpisodePaths, plan: EditPlan, edl: Edl, meta: EpisodeMeta) => {
   const segs = keepSegments(edl);
@@ -248,12 +284,15 @@ export const summarizePlan = (p: EpisodePaths, plan: EditPlan, edl: Edl, meta: E
   const missing = plan.broll.filter((b) => !brollFiles.includes(b.file)).map((b) => b.file);
 
   const emph = plan.captions.filter((c) => c.text.includes("*")).length;
+  const hookWarnings = [...lintHook(meta.hook), ...lintOpening(plan)];
   return [
     `# Edit plan: Day ${meta.day}`,
     "",
     `Output length **${fmt(tm.total)}** (target ${brand.format.targetDurationSec.min}-${brand.format.targetDurationSec.max}s)` +
       (tm.total > brand.format.targetDurationSec.max ? "  ⚠️ over target: consider trimming" : ""),
+    `Format: ${meta.format || "⚠️ none set in episode.json (pick one from content/formats.md)"}`,
     `Hook card: ${meta.hook ? `"${meta.hook}" (${hookDur}s)` : "⚠️ none set in episode.json"}`,
+    ...hookWarnings.map((w) => `⚠️ Hook: ${w}`),
     `Captions: ${plan.captions.length} chunks, ${emph} with an emphasis word`,
     `Zooms: ${plan.zooms.length} · Emoji: ${plan.emojis.length} · SFX: ${plan.sfx.length} · B-roll: ${plan.broll.length}`,
     stale.length ? `⚠️ Static stretches over ${brand.pacing.maxStaticSec}s: ${stale.join(", ")}` : `Pacing: no stretch over ${brand.pacing.maxStaticSec}s without a visual change ✅`,

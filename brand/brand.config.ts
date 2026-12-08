@@ -189,6 +189,22 @@ export const brand = {
     truePeak: -1.0,
   },
 
+  /**
+   * Hook and opening checks (warnings in edit.md, never blocking). The hook is about the viewer,
+   * not the product: lead with their curiosity, disbelief or pain, and let the product show up
+   * mid-video. See content/formats.md.
+   */
+  hookRules: {
+    minWords: 4,
+    maxWords: 8,
+    /** Product/brand words that shouldn't lead a hook or the first spoken line. */
+    productWords: ["stagesnap", "harding labs", "my app", "our app", "my product", "my startup", "vibecation"],
+    /** Starts that make the hook about me. The Day badge already shows the day number. */
+    selfStarts: ["i ", "i'm ", "im ", "my ", "day "],
+    /** Warm-up openers to cut so the video starts on the first strong line. */
+    warmups: ["yo ", "hey guys", "hi guys", "what's up", "whats up", "hey everyone", "so today", "today i", "in this video", "welcome back", "okay so", "alright so", "so um", "hey it's", "hi i'm"],
+  },
+
   encode: {
     crf: 18,
     preset: "medium",
